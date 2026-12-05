@@ -1,0 +1,43 @@
+# Daftar game yang di-scrape. Campur game yang skornya positif, campuran, dan negatif
+# supaya model tidak cuma belajar dari game yang disukai semua orang.
+# Kategori di bawah hanya perkiraan; skor asli tercatat di data/raw/games_meta.csv setelah scraping.
+appid,name,perkiraan_skor
+1966720,Lethal Company,positif
+413150,Stardew Valley,positif
+105600,Terraria,positif
+367520,Hollow Knight,positif
+1145360,Hades,positif
+1086940,Baldur's Gate 3,positif
+1245620,Elden Ring,positif
+892970,Valheim,positif
+620,Portal 2,positif
+550,Left 4 Dead 2,positif
+739630,Phasmophobia,positif
+553850,Helldivers 2,positif
+1623730,Palworld,positif
+292030,The Witcher 3,positif
+1174180,Red Dead Redemption 2,positif
+945360,Among Us,positif
+252490,Rust,positif
+381210,Dead by Daylight,positif
+1091500,Cyberpunk 2077,positif
+275850,No Man's Sky,positif
+730,Counter-Strike 2,campuran
+570,Dota 2,campuran
+578080,PUBG: BATTLEGROUNDS,campuran
+1716740,Starfield,campuran
+1938090,Call of Duty,campuran
+1151340,Fallout 76,campuran
+346110,ARK: Survival Evolved,campuran
+1517290,Battlefield 2042,campuran
+1172470,Apex Legends,campuran
+1240440,Halo Infinite,campuran
+2344520,Diablo IV,campuran
+2140330,Madden NFL 24,campuran
+1272080,PAYDAY 3,negatif
+2357570,Overwatch 2,negatif
+1265780,The Lord of the Rings: Gollum,negatif
+1294810,Redfall,negatif
+954850,Kerbal Space Program 2,negatif
+2195250,EA SPORTS FC 24,negatif
+1818750,MultiVersus,negatif

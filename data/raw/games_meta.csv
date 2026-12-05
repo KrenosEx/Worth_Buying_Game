@@ -1,0 +1,40 @@
+appid,name,genres,is_free,release_date,review_score_desc,total_positive,total_negative,total_reviews,n_scraped,n_scraped_neg
+1966720,Lethal Company,"Action, Adventure, Indie, Early Access",False,"23 Oct, 2023",Overwhelmingly Positive,336885,9240,346125,1528,800
+413150,Stardew Valley,"Indie, RPG, Simulation",False,"Feb 26, 2016",Overwhelmingly Positive,464241,5410,469651,1589,800
+105600,Terraria,"Action, Adventure, Indie, RPG",False,"May 16, 2011",Overwhelmingly Positive,727295,19012,746307,1566,800
+367520,Hollow Knight,"Action, Adventure, Indie",False,"Feb 24, 2017",Overwhelmingly Positive,206536,6546,213082,1563,800
+1145360,Hades,"Action, Indie, RPG",False,"Sep 17, 2020",Overwhelmingly Positive,152373,2501,154874,1572,800
+1086940,Baldur's Gate 3,"Adventure, RPG, Strategy",False,"3 Aug, 2023",Overwhelmingly Positive,491555,16216,507771,1549,800
+1245620,ELDEN RING,"Action, RPG",False,"24 Feb, 2022",Very Positive,539836,34947,574783,1542,800
+892970,Valheim,"Action, Adventure, Indie, RPG",False,"9 Sep, 2026",Very Positive,295576,18912,314488,1450,800
+620,Portal 2,"Action, Adventure",False,"18 Apr, 2011",Overwhelmingly Positive,210273,2479,212752,1585,800
+550,Left 4 Dead 2,Action,False,"16 Nov, 2009",Overwhelmingly Positive,313599,8180,321779,1571,800
+739630,Phasmophobia,"Action, Indie, Early Access",False,"18 Sep, 2020",Very Positive,417186,25390,442576,1489,800
+553850,HELLDIVERS™ 2,Action,False,"8 Feb, 2024",Mostly Positive,657023,178563,835586,978,800
+1623730,Palworld,"Action, Adventure, Indie, RPG",False,"9 Jul, 2026",Overwhelmingly Positive,201771,8920,210691,1564,800
+292030,The Witcher 3: Wild Hunt — Remastered,RPG,False,"18 May, 2015",Overwhelmingly Positive,258948,9741,268689,1547,798
+1174180,Red Dead Redemption 2,"Action, Adventure",False,"5 Dec, 2019",Very Positive,312426,26921,339347,1557,800
+945360,Among Us,Casual,False,"Nov 16, 2018",Very Positive,401043,34504,435547,1538,799
+252490,Rust,"Action, Adventure, Indie, Massively Multiplayer, RPG",False,"8 Feb, 2018",Very Positive,546575,89008,635583,1433,800
+381210,Dead by Daylight,Action,False,"Jun 14, 2016",Mostly Positive,295561,81687,377248,1389,800
+1091500,Cyberpunk 2077,RPG,False,"9 Dec, 2020",Very Positive,382946,46364,429310,1565,799
+275850,No Man's Sky,"Action, Adventure",False,"12 Aug, 2016",Very Positive,199232,38806,238038,1542,800
+730,Counter-Strike 2,"Action, Free To Play",True,"21 Aug, 2012",Very Positive,2272404,374139,2646543,1557,800
+570,Dota 2,"Action, Strategy, Free To Play",True,"9 Jul, 2013",Very Positive,740861,102626,843487,1383,800
+578080,PUBG: BATTLEGROUNDS,"Action, Adventure, Massively Multiplayer, Free To Play",True,"21 Dec, 2017",Mixed,296862,150856,447718,1387,801
+1716740,Starfield,RPG,False,"Sep 5, 2023",Mixed,66919,52221,119140,1274,800
+1938090,Call of Duty®,Action,False,"27 Oct, 2022",Mixed,233217,159241,392458,1219,800
+1151340,Fallout 76,RPG,False,"14 Apr, 2020",Mostly Positive,60725,23406,84131,1343,800
+346110,ARK: Survival Evolved,"Action, Adventure, Indie, Massively Multiplayer, RPG",False,"27 Aug, 2017",Mostly Positive,266682,66757,333439,1436,800
+1517290,Battlefield™ 2042,"Action, Adventure, Casual",False,"19 Nov, 2021",Mixed,59581,73618,133199,1316,801
+1172470,Apex Legends™,"Action, Adventure, Free To Play",True,"Nov 4, 2020",Mostly Positive,346935,106391,453326,1372,800
+1240440,Halo Infinite,"Action, Free To Play",True,"15 Nov, 2021",Mixed,95046,44324,139370,1293,800
+2344520,Diablo® IV,"Action, Adventure, Casual, Massively Multiplayer, RPG",False,"17 Oct, 2023",Mixed,18895,8777,27672,1363,799
+2140330,Madden NFL 24,"Simulation, Sports, Strategy",False,"17 Aug, 2023",Mixed,3841,4449,8290,1264,800
+1272080,PAYDAY 3,"Action, Adventure, RPG",False,"21 Sep, 2023",Mixed,19388,23290,42678,1211,800
+2357570,Overwatch®,"Action, Free To Play",True,"10 Aug, 2023",Mixed,72418,102245,174663,1229,800
+1265780,The Lord of the Rings: Gollum™,"Action, Adventure, RPG",False,"25 May, 2023",Mixed,281,419,700,700,419
+1294810,Redfall,"Action, Adventure",False,"1 May, 2023",Mostly Negative,1195,1880,3075,1296,800
+954850,Kerbal Space Program 2,"Indie, Simulation, Early Access",False,"24 Feb, 2023",Mostly Negative,6106,18938,25044,994,800
+2195250,EA SPORTS FC™ 24,"Simulation, Sports",False,"Sep 28, 2023",Mixed,20938,15693,36631,1372,800
+1818750,MultiVersus,"Action, Free To Play",False,"19 Jul, 2022",Mostly Positive,54988,19207,74195,1230,800
