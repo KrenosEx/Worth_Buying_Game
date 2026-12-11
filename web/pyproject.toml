@@ -1,0 +1,29 @@
+[project]
+name = "steamjudge"
+version = "1.0.0"
+description = "SteamJudge: cek apakah game Steam layak dibeli dari review terbarunya"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.160",
+    "uvicorn>=0.29",
+    "torch>=2.5",
+    "transformers>=5.0,<6",
+    "safetensors",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "requests",
+]
+
+# torch versi CPU (jauh lebih kecil dari versi CUDA)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# Vercel: unduh model ke ./model saat build
+[tool.vercel.scripts]
+build = "python fetch_model.py"

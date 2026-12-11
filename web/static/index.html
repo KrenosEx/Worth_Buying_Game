@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SteamJudge — cek game Steam layak dibeli atau tidak</title>
+  <meta name="description" content="Paste link game dari Steam. SteamJudge membaca review terbarunya, lalu memberi verdict, alasan per aspek, dan kutipan bukti." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c54f2'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-DlBLdjiy.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BmJgPC25.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SteamJudge, halaman utama">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" /><path d="M9 16.5l4.5 4.5L23 11.5" /></svg>
+      </span>
+      <span class="brand-name">SteamJudge</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <p class="eyebrow">Analisis review Steam</p>
+      <h1>Layak dibeli atau tidak?<br /><span>Biar review yang menjawab.</span></h1>
+      <p class="lede">Paste link game dari Steam.</p>
+
+      <form id="form" class="search" autocomplete="off">
+        <label class="sr-only" for="game">Link store Steam atau appid</label>
+        <input id="game" name="game" type="text" inputmode="url"
+               placeholder="https://store.steampowered.com/app/367520/Hollow_Knight/" required />
+        <button id="go" type="submit">Analisis</button>
+      </form>
+      <div class="options">
+        <label>Review
+          <select id="n">
+            <option value="100">100</option>
+            <option value="200" selected>200</option>
+            <option value="400">400</option>
+          </select>
+        </label>
+        <label>Periode
+          <select id="days">
+            <option value="0" selected>Terbaru</option>
+            <option value="30">30 hari</option>
+            <option value="7">7 hari</option>
+          </select>
+        </label>
+      </div>
+      <div class="examples" aria-label="Contoh game">
+        <span>Coba:</span>
+        <button type="button" data-game="367520">Hollow Knight</button>
+        <button type="button" data-game="1716740">Starfield</button>
+        <button type="button" data-game="739630">Phasmophobia</button>
+        <button type="button" data-game="954850">Kerbal Space Program 2</button>
+      </div>
+    </section>
+
+    <section id="status" class="status" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <p id="status-title">Mengambil review dari Steam…</p>
+        <p id="status-sub" class="muted">Biasanya 20–60 detik di server gratis.</p>
+      </div>
+    </section>
+
+    <section id="error" class="error" hidden role="alert"></section>
+
+    <section id="result" class="result" hidden>
+      <article class="game card" id="game-card"></article>
+
+      <article class="verdict card">
+        <div class="gauge-wrap">
+          <canvas id="gauge" aria-hidden="true"></canvas>
+          <div class="gauge-css" aria-hidden="true"></div>
+          <div class="gauge-readout">
+            <span id="pct" class="pct">–</span>
+            <span id="margin" class="margin"></span>
+          </div>
+          <div class="gauge-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+        </div>
+        <div class="verdict-text">
+          <p class="eyebrow">Verdict SteamJudge</p>
+          <h2 id="verdict">–</h2>
+          <p id="verdict-sub" class="muted"></p>
+          <dl class="compare" id="compare"></dl>
+        </div>
+      </article>
+
+      <article class="card why">
+        <h3>Kenapa?</h3>
+        <div id="explanation" class="explanation"></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3><span class="dot pos"></span>Yang disukai</h3>
+          <div id="pros" class="evidence-list"></div>
+        </article>
+        <article class="card">
+          <h3><span class="dot neg"></span>Yang dikeluhkan</h3>
+          <div id="cons" class="evidence-list"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Semua aspek</h3>
+        <p class="muted small">Jumlah review yang membahas tiap aspek, dibagi nada negatif (kiri) dan positif (kanan).</p>
+        <div id="aspects" class="aspects"></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Review paling positif</h3>
+          <div id="samples-pos" class="samples"></div>
+        </article>
+        <article class="card">
+          <h3>Review paling negatif</h3>
+          <div id="samples-neg" class="samples"></div>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer muted small">
+    SteamJudge · Data review dari Steam
+  </footer>
+
+</body>
+</html>

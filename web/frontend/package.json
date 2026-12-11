@@ -1,0 +1,22 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "vgpu": "^0.6.0"
+  },
+  "devDependencies": {
+    "@vgpu/wgsl": "^0.6.0",
+    "vite": "^8.4.2"
+  },
+  "type": "module"
+}
