@@ -1,0 +1,31 @@
+{
+  "file": "steamjudge-model.zip",
+  "sha256": "50e933e331902ec3438ce3e0cfd6c25bc34d5fa34c42f18b5c48c740fd6c74b9",
+  "parts": [
+    {
+      "name": "steamjudge-model.zip.part00",
+      "size": 51380224,
+      "sha256": "484f720f9a11e9d786830d127d506f76fa989e9020513e72cff0e6bd72511f43"
+    },
+    {
+      "name": "steamjudge-model.zip.part01",
+      "size": 51380224,
+      "sha256": "35bad0291ddacba9615ae1898f9a9e5728d7831c20ef69f1475436bfb0d4583b"
+    },
+    {
+      "name": "steamjudge-model.zip.part02",
+      "size": 51380224,
+      "sha256": "4efcf7c0a63b6acb56a70f3668d982095c4da44400c4e83f0b266fb300de01cf"
+    },
+    {
+      "name": "steamjudge-model.zip.part03",
+      "size": 51380224,
+      "sha256": "724066ee62654670007b3eb417f671673a75929923fdd91eaf4f31ca75de662e"
+    },
+    {
+      "name": "steamjudge-model.zip.part04",
+      "size": 39331144,
+      "sha256": "cc09b85b6a828dfe0fbd95cfb7f00260257cd2f10d6bd1784d704f8cd15f23d1"
+    }
+  ]
+}
