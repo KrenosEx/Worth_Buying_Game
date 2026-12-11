@@ -1,34 +1,50 @@
-"""Unduh model SteamJudge (zip) kalau belum ada di folder lokal.
+"""Unduh model SteamJudge kalau belum ada di folder lokal.
 
+Model (zip ~245 MB) disimpan di branch `model-files` repo ini, dipecah per 49 MB
+supaya muat di GitHub tanpa Git LFS. File manifest.json berisi daftar potongan + sha256.
 Dipakai saat build di Vercel (fetch_model.py) dan sebagai cadangan saat runtime.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
-import shutil
 import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
 
-DEFAULT_MODEL_URL = "https://github.com/KrenosEx/Worth_Buying_Game/releases/download/model-v1/steamjudge-model.zip"
-MODEL_URL = os.environ.get("MODEL_URL", DEFAULT_MODEL_URL)
+DEFAULT_MODEL_BASE = "https://raw.githubusercontent.com/KrenosEx/Worth_Buying_Game/model-files"
+MODEL_BASE = os.environ.get("MODEL_BASE_URL", DEFAULT_MODEL_BASE).rstrip("/")
 
 
 def has_model(d: Path) -> bool:
     return (d / "model_config.json").exists() and (d / "head.pt").exists() and (d / "encoder" / "model.safetensors").exists()
 
 
-def download_model(dest: Path, url: str = MODEL_URL) -> Path:
+def _get(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=180) as r:
+        return r.read()
+
+
+def download_model(dest: Path, base: str = MODEL_BASE) -> Path:
     if has_model(dest):
         return dest
     dest.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(_get(f"{base}/manifest.json"))
+    whole = hashlib.sha256()
     with tempfile.NamedTemporaryFile(suffix=".zip", delete=False, dir=dest.parent) as tmp:
-        print(f"[model] mengunduh {url}", flush=True)
-        with urllib.request.urlopen(url, timeout=120) as r:
-            shutil.copyfileobj(r, tmp, length=4 << 20)
+        for part in manifest["parts"]:
+            print(f"[model] mengunduh {part['name']}", flush=True)
+            data = _get(f"{base}/{part['name']}")
+            if hashlib.sha256(data).hexdigest() != part["sha256"]:
+                raise RuntimeError(f"Checksum {part['name']} tidak cocok")
+            whole.update(data)
+            tmp.write(data)
         tmp_path = Path(tmp.name)
     try:
+        if whole.hexdigest() != manifest["sha256"]:
+            raise RuntimeError("Checksum zip model tidak cocok")
         with zipfile.ZipFile(tmp_path) as z:
             z.extractall(dest)
     finally:

@@ -15,13 +15,7 @@ pyproject.toml      dependency (torch versi CPU) + build step Vercel
 vercel.json         durasi maksimal function 300 detik
 ```
 
-Model (±245 MB) tidak disimpan di repo. File `steamjudge-model.zip` (isi: `encoder/`, `head.pt`, `model_config.json`) diunggah sebagai GitHub Release dengan tag `model-v1`, dan diunduh otomatis saat build:
-
-```
-https://github.com/KrenosEx/Worth_Buying_Game/releases/download/model-v1/steamjudge-model.zip
-```
-
-Kalau lokasinya beda, set environment variable `MODEL_URL` di Vercel.
+Model (zip ±245 MB, isi: `encoder/`, `head.pt`, `model_config.json`) tidak ada di branch `main`. Model disimpan di branch **`model-files`**, dipecah per 49 MB, dan diunduh + disambung otomatis saat build (dicek pakai sha256). Kalau lokasinya pindah, set environment variable `MODEL_BASE_URL`.
 
 ## Deploy ke Vercel
 
