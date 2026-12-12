@@ -881,7 +881,13 @@ def cluster_evidence(sent_df: pd.DataFrame, emb: np.ndarray, aspect: str, polari
 
     sent_df wajib punya kolom: sentence, review_idx, asp_<aspek> (kelas), conf_<aspek> (probabilitas kelas itu).
     """
-    sel = np.where(sent_df[f"asp_{aspect}"].to_numpy() == polarity)[0]
+    mask = sent_df[f"asp_{aspect}"].to_numpy() == polarity
+    # head aspek dan head sentimen harus sepakat: kalimat pujian tidak boleh jadi bukti keluhan
+    # (contoh salah sebelumnya: "100% worth the wait" masuk keluhan Harga & value)
+    if "prob_pos" in sent_df.columns:
+        p = sent_df["prob_pos"].to_numpy()
+        mask &= (p < 0.4) if polarity == 2 else (p > 0.6)
+    sel = np.where(mask)[0]
     if len(sel) == 0:
         return []
     x = emb[sel]
@@ -896,6 +902,9 @@ def cluster_evidence(sent_df: pd.DataFrame, emb: np.ndarray, aspect: str, polari
         centroid = x[idx].mean(0)
         # medoid berbobot keyakinan model: dekat ke pusat cluster dan diprediksi yakin
         conf = sent_df.iloc[sel[idx]][f"conf_{aspect}"].to_numpy()
+        if "prob_pos" in sent_df.columns:  # tambah bobot keyakinan sentimen searah polaritas
+            pp = sent_df.iloc[sel[idx]]["prob_pos"].to_numpy()
+            conf = conf + (1 - pp if polarity == 2 else pp)
         best = idx[np.argmax(x[idx] @ centroid + 0.2 * conf)]
         rows = sent_df.iloc[sel[idx]]
         out.append({
